@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#526b55">
+<meta name="description" content="個人家庭庫存、消耗與補貨管理">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>我的生活補給站</title>
+<style>
+:root{--bg:#f5f6f1;--card:#fff;--ink:#26352b;--muted:#758078;--green:#526b55;--pale:#e8eee5;--line:#e5e9e2;--red:#b34f49;--amber:#a9782c;--shadow:0 5px 22px #26352b0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;padding-bottom:88px}
+header{background:linear-gradient(135deg,#526b55,#789078);color:white;padding:24px 18px 20px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:11px;letter-spacing:2px;opacity:.8}.brand{font-size:24px;font-weight:800;margin-top:5px}.sub{font-size:12px;opacity:.85;margin-top:4px}
+.avatar{font-size:34px;background:#ffffff24;border-radius:18px;padding:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.stat{background:#ffffffeb;color:var(--ink);border-radius:14px;padding:12px}.stat b{display:block;font-size:25px}.stat span{font-size:11px;color:var(--muted)}
+main{max-width:720px;margin:auto;padding:16px}.actions{display:flex;gap:9px;margin:4px 0 17px}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:var(--pale);color:var(--green)}.ghost{background:white;border:1px solid var(--line);color:var(--ink)}.actions .btn:first-child{flex:1}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.tab{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--muted);border-radius:99px;padding:9px 13px;font-size:13px}.tab.active{background:var(--pale);color:var(--green);border-color:#cbd8c9;font-weight:700}
+.searchrow{display:flex;gap:8px;margin-bottom:13px}input,select,textarea{font:inherit;color:var(--ink);background:white;border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #9db39b;border-color:transparent}.searchrow input{flex:1}.searchrow select{width:130px}
+.section-title{font-weight:800;margin:14px 0 10px;display:flex;justify-content:space-between;align-items:center}.item{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:9px;box-shadow:var(--shadow)}.itemtop{display:flex;gap:11px;align-items:center}.emoji{width:43px;height:43px;display:grid;place-items:center;background:var(--pale);border-radius:13px;font-size:22px;flex-shrink:0}.itemmain{flex:1;min-width:0}.itemname{font-weight:750;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin-top:3px}.qty{font-weight:800;text-align:right}.status{font-size:11px;margin-top:4px}.warn{color:var(--red)}.caution{color:var(--amber)}.ok{color:#4d8a60}.itemfoot{display:flex;gap:7px;align-items:center;margin-top:11px;flex-wrap:wrap}.smallbtn{padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:white;font-size:12px;color:var(--ink)}.smallbtn.use{background:var(--pale);color:var(--green);font-weight:700}.empty{background:white;border:1px dashed #cfd8ce;border-radius:15px;padding:25px;text-align:center;color:var(--muted);font-size:13px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:15px}.panel h3{font-size:15px;margin:0 0 10px}.rowline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.rowline:last-child{border:0}.muted{color:var(--muted);font-size:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 6px max(9px,env(safe-area-inset-bottom));z-index:5}nav button{background:none;border:0;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center;padding:3px 12px}nav button strong{font-size:20px}nav button.active{color:var(--green);font-weight:800}
+dialog{border:0;border-radius:20px;padding:0;width:min(94vw,520px);max-height:90vh;box-shadow:0 20px 80px #0003}dialog::backdrop{background:#18231b88}.modalhead{padding:17px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-weight:800}.modalbody{padding:16px 18px;overflow:auto;max-height:70vh}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field.full{grid-column:1/-1}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.modalfoot{padding:13px 18px;border-top:1px solid var(--line);display:flex;gap:8px}.modalfoot button{flex:1}.hint{font-size:11px;color:var(--muted);line-height:1.6}.hidden{display:none!important}
+@media(min-width:600px){main{padding:22px}.item{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="eyebrow">PERSONAL HOME INVENTORY</div><div class="brand">我的生活補給站</div><div class="sub">把日常用品管理得剛剛好 🌿</div></div><div class="avatar">🏡</div></div>
+ <div class="stats">
+  <div class="stat"><b id="total">0</b><span>物品種類</span></div>
+  <div class="stat"><b id="low">0</b><span>需要補貨</span></div>
+  <div class="stat"><b id="expiry">0</b><span>效期提醒</span></div>
+ </div>
+</header>
+<main>
+ <div class="actions"><button class="btn primary" id="addBtn">＋ 新增物品</button><button class="btn secondary" id="notifyBtn">🔔 通知設定</button></div>
+ <div class="tabs" id="tabs">
+  <button class="tab active" data-tab="all">全部庫存</button><button class="tab" data-tab="low">需要補貨</button><button class="tab" data-tab="expiry">效期提醒</button><button class="tab" data-tab="shopping">採購清單</button>
+ </div>
+ <div class="searchrow"><input id="search" placeholder="搜尋品名或品牌"><select id="filter"><option value="">全部分類</option><option>保健食品</option><option>保養品</option><option>家庭消耗品</option><option>清潔用品</option><option>其他用品</option></select></div>
+ <div class="section-title"><span id="listTitle">我的庫存</span><span class="muted" id="count"></span></div>
+ <div id="list"></div>
+ <section class="panel"><h3>🛒 採購清單</h3><div class="muted" style="margin-bottom:7px">低於補貨警戒量的物品會自動列入。</div><div id="shopping"></div></section>
+ <section class="panel"><h3>📊 使用概況</h3><div id="summary" class="muted">新增物品後，這裡會顯示庫存狀況。</div></section>
+ <section class="panel"><h3>💾 資料備份</h3><p class="hint">資料預設只保存在這台手機的瀏覽器。建議定期匯出備份；清除瀏覽器資料或更換手機前，請先備份。</p><div class="actions" style="margin:10px 0 0"><button class="btn secondary" id="exportBtn">匯出備份</button><button class="btn ghost" id="importBtn">還原備份</button><input type="file" id="importFile" accept="application/json" class="hidden"></div></section>
+ <p class="hint" style="text-align:center;margin:18px 5px">個人版 · 資料儲存於此裝置 · 可離線開啟（首次載入後）</p>
+</main>
+<nav><button class="active" data-nav="all"><strong>⌂</strong>庫存</button><button data-nav="low"><strong>⚑</strong>補貨</button><button data-nav="shopping"><strong>🛒</strong>清單</button><button data-nav="expiry"><strong>◷</strong>效期</button></nav>
+<dialog id="itemDialog">
+ <form id="itemForm">
+  <div class="modalhead"><span id="dialogTitle">新增物品</span><button type="button" class="smallbtn" id="closeDialog">✕</button></div>
+  <div class="modalbody"><div class="formgrid">
+   <div class="field full"><label>物品名稱 *</label><input id="name" required placeholder="例如：魚油、衛生紙"></div>
+   <div class="field"><label>分類</label><select id="category"><option>保健食品</option><option>保養品</option><option>家庭消耗品</option><option>清潔用品</option><option>其他用品</option></select></div>
+   <div class="field"><label>品牌</label><input id="brand" placeholder="選填"></div>
+   <div class="field"><label>目前數量 *</label><input id="qty" type="number" min="0" step="0.1" value="1" required></div>
+   <div class="field"><label>單位</label><input id="unit" value="瓶" placeholder="瓶、盒、包"></div>
+   <div class="field"><label>補貨警戒量</label><input id="min" type="number" min="0" step="0.1" value="1"></div>
+   <div class="field"><label>每日使用量</label><input id="daily" type="number" min="0" step="0.1" value="0"><div class="hint">例如每天吃 2 顆，單位請填「顆」</div></div>
+   <div class="field"><label>有效期限</label><input id="expiryDate" type="date"></div>
+   <div class="field"><label>購買日期</label><input id="bought" type="date"></div>
+   <div class="field"><label>單次購買金額（元）</label><input id="price" type="number" min="0" step="1" placeholder="選填"></div>
+   <div class="field full"><label>備註／存放位置</label><input id="note" placeholder="例如：浴室櫃、廚房、每日早餐後"></div>
+  </div><p class="hint">「每日使用量」用於估算還能使用幾天；不會自動扣庫存，避免估算與實際數量不一致。</p></div>
+  <div class="modalfoot"><button type="button" class="btn ghost" id="cancelBtn">取消</button><button type="submit" class="btn primary">儲存</button></div>
+ </form>
+</dialog>
+<dialog id="useDialog"><form id="useForm"><div class="modalhead">記錄使用量 <button type="button" class="smallbtn" id="closeUse">✕</button></div><div class="modalbody"><div id="useName" style="font-weight:700;margin-bottom:12px"></div><label class="muted">本次使用數量</label><input id="useQty" type="number" min="0.1" step="0.1" value="1" required></div><div class="modalfoot"><button type="button" class="btn ghost" id="cancelUse">取消</button><button class="btn primary">確認扣除</button></div></form></dialog>
+<script>
+const KEY='lifeSupplyInventory_v2';
+let items=[],tab='all',editId=null,useId=null;
+const $=id=>document.getElementById(id);
+const icons={'保健食品':'💊','保養品':'🧴','家庭消耗品':'🧻','清潔用品':'🧽','其他用品':'📦'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{items=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(items))items=[]}catch{items=[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(items));render()}
+function isLow(x){return Number(x.qty)<=Number(x.min)}
+function expiryState(x){if(!x.expiryDate)return '';let d=Math.ceil((new Date(x.expiryDate+'T23:59:59')-new Date())/86400000);if(d<0)return '已過期';if(d<=30)return d===0?'今天到期':`${d} 天後到期`;return ''}
+function daysLeft(x){return Number(x.daily)>0?Math.ceil(Number(x.qty)/Number(x.daily)):null}
+function status(x){let ex=expiryState(x);if(ex==='已過期')return `<span class="warn">${ex}</span>`;if(ex)return `<span class="caution">${ex}</span>`;if(isLow(x))return '<span class="caution">庫存偏低，建議補貨</span>';return '<span class="ok">庫存充足</span>'}
+function render(){
+ $('total').textContent=items.length;$('low').textContent=items.filter(isLow).length;$('expiry').textContent=items.filter(x=>expiryState(x)).length;
+ const q=$('search').value.toLowerCase(),cat=$('filter').value;
+ let arr=items.filter(x=>(!q||(x.name+' '+x.brand).toLowerCase().includes(q))&&(!cat||x.category===cat));
+ if(tab==='low'||tab==='shopping')arr=arr.filter(isLow);
+ if(tab==='expiry')arr=arr.filter(x=>expiryState(x));
+ $('listTitle').textContent=({all:'我的庫存',low:'需要補貨',expiry:'效期提醒',shopping:'待採購物品'})[tab];
+ $('count').textContent=`${arr.length} 項`;
+ $('list').innerHTML=arr.length?arr.map(x=>{let days=daysLeft(x);return `<article class="item"><div class="itemtop"><div class="emoji">${icons[x.category]||'📦'}</div><div class="itemmain"><div class="itemname">${esc(x.name)}</div><div class="meta">${esc(x.category)}${x.brand?' · '+esc(x.brand):''}</div><div class="status">${status(x)}</div></div><div class="qty">${esc(x.qty)}<div class="meta">${esc(x.unit)}</div></div></div><div class="itemfoot">${days!==null?`<span class="smallbtn">約可用 ${days} 天</span>`:''}${x.expiryDate?`<span class="smallbtn">效期 ${esc(x.expiryDate)}</span>`:''}<span class="smallbtn">警戒量 ${esc(x.min)} ${esc(x.unit)}</span><span style="flex:1"></span><button class="smallbtn use" data-act="use" data-id="${x.id}">− 記錄使用</button><button class="smallbtn" data-act="edit" data-id="${x.id}">編輯</button><button class="smallbtn" data-act="delete" data-id="${x.id}">刪除</button></div>${x.note?`<div class="meta" style="margin-top:8px">備註：${esc(x.note)}</div>`:''}</article>`}).join(''):'<div class="empty">這裡目前沒有物品<br><br>點選「新增物品」開始建立你的庫存 🌱</div>';
+ const low=items.filter(isLow);
+ $('shopping').innerHTML=low.length?low.map(x=>`<div class="rowline"><span>${esc(x.name)} <span class="muted">（剩 ${esc(x.qty)} ${esc(x.unit)}）</span></span><button class="smallbtn" data-act="restock" data-id="${x.id}">記錄補貨</button></div>`).join(''):'<div class="muted">目前沒有待補貨物品 🎉</div>';
+ const exp=items.filter(x=>expiryState(x));const avg=items.filter(x=>Number(x.daily)>0).length;
+ $('summary').textContent=`目前管理 ${items.length} 種物品，其中 ${low.length} 種需要補貨、${exp.length} 種需要留意效期。${avg?`已有 ${avg} 種設定每日使用量，可估算剩餘天數。`:''}`;
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===tab));
+}
+function openEditor(x){editId=x?.id||null;$('dialogTitle').textContent=x?'編輯物品':'新增物品';const vals={name:x?.name||'',category:x?.category||'保健食品',brand:x?.brand||'',qty:x?.qty??1,unit:x?.unit||'瓶',min:x?.min??1,daily:x?.daily??0,expiryDate:x?.expiryDate||'',bought:x?.bought||'',price:x?.price||'',note:x?.note||''};Object.entries(vals).forEach(([k,v])=>$(k).value=v);$('itemDialog').showModal()}
+$('addBtn').onclick=()=>openEditor();$('closeDialog').onclick=$('cancelBtn').onclick=()=>$('itemDialog').close();
+$('itemForm').onsubmit=e=>{e.preventDefault();const x={id:editId||crypto.randomUUID(),name:$('name').value.trim(),category:$('category').value,brand:$('brand').value.trim(),qty:Number($('qty').value),unit:$('unit').value.trim()||'個',min:Number($('min').value)||0,daily:Number($('daily').value)||0,expiryDate:$('expiryDate').value,bought:$('bought').value,price:Number($('price').value)||0,note:$('note').value.trim()};if(editId)items=items.map(a=>a.id===editId?x:a);else items.push(x);$('itemDialog').close();save();checkAlerts()};
+function openUse(x){useId=x.id;$('useName').textContent=`${x.name}（目前 ${x.qty} ${x.unit}）`;$('useQty').value=x.daily>0?x.daily:1;$('useDialog').showModal()}
+$('closeUse').onclick=$('cancelUse').onclick=()=>$('useDialog').close();
+$('useForm').onsubmit=e=>{e.preventDefault();let x=items.find(a=>a.id===useId),n=Number($('useQty').value);if(!x||n<=0)return;if(n>x.qty&&!confirm('使用量大於目前庫存，仍要記錄嗎？'))return;x.qty=Math.max(0,Math.round((x.qty-n)*100)/100);$('useDialog').close();save();checkAlerts()};
+$('list').onclick=e=>{let b=e.target.closest('[data-act]');if(!b)return;let x=items.find(a=>a.id===b.dataset.id);if(!x)return;if(b.dataset.act==='use')openUse(x);if(b.dataset.act==='edit')openEditor(x);if(b.dataset.act==='delete'&&confirm(`確定刪除「${x.name}」？`)){items=items.filter(a=>a.id!==x.id);save()}};
+$('shopping').onclick=e=>{let b=e.target.closest('[data-act="restock"]');if(!b)return;let x=items.find(a=>a.id===b.dataset.id);if(!x)return;let v=prompt(`請輸入「${x.name}」補貨後的最新總數量：`,String(Math.max(Number(x.min)+1,1)));if(v===null||v.trim()===''||!Number.isFinite(Number(v))||Number(v)<0)return;x.qty=Number(v);x.bought=new Date().toISOString().slice(0,10);save()};
+$('tabs').onclick=e=>{let b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;render()}};
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{tab=b.dataset.nav;render()});
+$('search').oninput=render;$('filter').onchange=render;
+function checkAlerts(){let low=items.filter(isLow),exp=items.filter(x=>expiryState(x));let messages=[];if(low.length)messages.push(`${low.length} 項物品庫存偏低：${low.slice(0,4).map(x=>x.name).join('、')}`);if(exp.length)messages.push(`${exp.length} 項物品效期需留意：${exp.slice(0,4).map(x=>x.name).join('、')}`);if(messages.length&&'Notification'in window&&Notification.permission==='granted'){try{new Notification('我的生活補給站',{body:messages.join('；')})}catch{}}}
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('此瀏覽器不支援通知。請先使用 Android Chrome 開啟已部署的 App。');return}try{let p=await Notification.requestPermission();alert(p==='granted'?'通知權限已開啟。提醒會在 App 開啟並檢查庫存時觸發；背景定時推播仍需額外推播伺服器。':'尚未允許通知，可在瀏覽器網站設定中修改。')}catch{alert('目前無法取得通知權限。')}};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'我的生活補給站',version:1,exportedAt:new Date().toISOString(),items},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='我的生活補給站備份_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text()),arr=Array.isArray(data)?data:data.items;if(!Array.isArray(arr)||!confirm(`將以備份中的 ${arr.length} 項物品取代目前資料，確定嗎？建議先匯出目前資料。`))return;items=arr;save();alert('備份還原完成。')}catch{alert('檔案格式不正確，無法還原。')}e.target.value=''};
+if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+load();render();checkAlerts();
+</script>
+</body></html>
